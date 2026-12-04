@@ -808,14 +808,30 @@ h2 {
 }
 
 footer {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 2rem 1.5rem;
+  min-height: 600px;
   margin: 0;
   padding: 2.6rem 6vw 1.6rem;
-  color: var(--muted);
+  color: var(--ink);
   border-top: 1px solid var(--line);
   background: #050505;
+  align-content: end;
+}
+
+.footer-waves {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  height: 100%;
+}
+
+footer > :not(.footer-waves) {
+  position: relative;
+  z-index: 1;
 }
 
 footer p,
@@ -877,6 +893,20 @@ footer a:hover {
   height: 4.4rem;
   overflow: hidden;
   flex: none;
+  background: #fff;
+  -webkit-mask-image: url(/logo-blanco.jpg);
+  mask-image: url(/logo-blanco.jpg);
+  -webkit-mask-size: 128%;
+  mask-size: 128%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  mask-mode: luminance;
+}
+
+.footer-mark img {
+  opacity: 0;
 }
 
 @supports (animation-timeline: view()) {

@@ -3,6 +3,7 @@ import MaskedHeading from './components/MaskedHeading'
 import { EventList } from './components/EventList'
 import CrystalizedBall from './components/CrystalizedBall'
 import DitherVeil from './components/DitherVeil'
+import SlicedWaves from './components/SlicedWaves'
 import { Gallery } from './components/Gallery'
 import { MusicDeck } from './components/MusicDeck'
 import { SiteHeader } from './components/SiteHeader'
@@ -110,6 +111,35 @@ export default function App() {
         />
       </section>
       <footer>
+        <div className="footer-waves" aria-hidden="true">
+          <SlicedWaves
+            color1="#ffd9a8"
+            color2="#ff5fa2"
+            color3="#5b8cff"
+            ribbons={3}
+            spacing={28}
+            perspective={0.45}
+            blur={0.6}
+            glow={1}
+            position={0.78}
+            mouseInteraction
+            barWidth={0.5}
+            ribbonHeight={0.26}
+            spread={0.1}
+            amplitude={0.1}
+            frequency={1}
+            curve={0.5}
+            slices={0}
+            speed={1}
+            brightness={1.25}
+            rotation={0}
+            grain={0.08}
+            fade={0}
+            opacity={1}
+            intro
+            lightMode={false}
+          />
+        </div>
         <div className="footer-brand">
           <span className="footer-mark">
             <img src="/logo-blanco.jpg" alt="" />
