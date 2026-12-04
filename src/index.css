@@ -95,6 +95,12 @@ a {
   background: rgba(5, 4, 10, 0.72);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(18px);
+  transition: padding 0.25s ease, background 0.25s ease;
+}
+
+.site-header.is-compact {
+  padding-block: 0.4rem;
+  background: rgba(5, 5, 5, 0.92);
 }
 
 .brand {
@@ -108,17 +114,25 @@ a {
 
 .brand-mark {
   display: grid;
-  place-items: center;
-  width: 2.3rem;
-  height: 2.3rem;
-  border-radius: 2px;
-  background: var(--lime);
-  color: #111;
-  box-shadow: none;
-  font-family: var(--sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0;
+  width: 2.55rem;
+  height: 2.55rem;
+  overflow: hidden;
+  flex: none;
+}
+
+.brand-mark img,
+.footer-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.28);
+  mix-blend-mode: screen;
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.brand:hover .brand-mark img {
+  filter: drop-shadow(0 0 6px rgba(255, 229, 0, 0.7));
+  transform: scale(1.34);
 }
 
 .site-header ul {
@@ -130,14 +144,26 @@ a {
 }
 
 .site-header nav a {
+  position: relative;
   color: var(--muted);
   font-size: 0.92rem;
   letter-spacing: 0.04em;
   transition: color 0.25s ease;
 }
 
-.site-header nav a:hover {
-  color: var(--cyan);
+.site-header nav a:hover,
+.site-header nav a[aria-current='true'] {
+  color: var(--ink);
+}
+
+.site-header nav a[aria-current='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.55rem;
+  height: 2px;
+  background: var(--lime);
 }
 
 .nav-toggle {
@@ -222,7 +248,18 @@ a {
 .name-stage {
   position: relative;
   width: 100%;
-  max-width: 100%;
+  max-width: 72rem;
+}
+
+.crystal-stage {
+  position: absolute;
+  z-index: 0;
+  top: 42%;
+  right: -2%;
+  width: min(34vw, 520px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 
 .orbit {
@@ -546,9 +583,81 @@ h2 {
 }
 
 .gallery {
+  margin-top: 2.2rem;
+  columns: 3;
+  column-gap: 0.8rem;
+}
+
+.shot {
+  break-inside: avoid;
+  margin: 0 0 0.8rem;
+}
+
+.shot.is-wide {
+  column-span: all;
+}
+
+.shot button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #050505;
+  cursor: zoom-in;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.9rem;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 4vh 4vw;
+  border: 0;
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.lightbox figure {
+  position: relative;
+  margin: 0;
+  max-height: 100%;
+}
+
+.lightbox img {
+  display: block;
+  max-width: min(92vw, 1100px);
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+}
+
+.lightbox figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+}
+
+.lightbox button {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  border: 0;
+  background: var(--lime);
+  color: #111;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
 }
 
 .frame {
@@ -699,31 +808,75 @@ h2 {
 }
 
 footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin: 0 6vw 2rem;
-  padding: 1.4rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem 1.5rem;
+  margin: 0;
+  padding: 2.6rem 6vw 1.6rem;
   color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background:
-    linear-gradient(90deg, rgba(255, 229, 0, 0.08), transparent 30%),
-    rgba(10, 8, 16, 0.9);
+  border-top: 1px solid var(--line);
+  background: #050505;
 }
 
-footer p {
+footer p,
+footer ul {
   margin: 0;
 }
 
-.footer-mark {
-  font-family: var(--display);
-  font-size: 3rem;
-  line-height: 0.8;
+footer ul {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+footer a:hover {
   color: var(--lime);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.footer-brand p:first-child {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.7rem;
   letter-spacing: 0.04em;
-  text-shadow: 0 0 18px rgba(255, 229, 0, 0.4);
+  line-height: 0.9;
+}
+
+.footer-label {
+  margin-bottom: 0.7rem;
+  color: var(--lime);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.footer-legal {
+  grid-column: 1 / -1;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+.veil-close {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background: #120f17;
+}
+
+.footer-mark {
+  display: grid;
+  width: 4.4rem;
+  height: 4.4rem;
+  overflow: hidden;
+  flex: none;
 }
 
 @supports (animation-timeline: view()) {
@@ -753,6 +906,73 @@ footer p {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@media (min-width: 1680px) {
+  .site-header,
+  .hero,
+  .panel,
+  footer {
+    padding-left: max(4rem, calc((100vw - 92rem) / 2));
+    padding-right: max(4rem, calc((100vw - 92rem) / 2));
+  }
+
+  .gallery {
+    columns: 3;
+  }
+
+  .veil-close {
+    height: 720px;
+  }
+
+  .lede {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 1440px) {
+  .hero {
+    min-height: auto;
+    padding-top: 4.5rem;
+    padding-bottom: 3rem;
+    overflow-x: clip;
+  }
+
+  .name-stage {
+    max-width: 100%;
+  }
+
+  .crystal-stage {
+    width: min(38vw, 340px);
+    top: 18%;
+    opacity: 0.8;
+  }
+
+  .panel {
+    padding-top: 3.6rem;
+    padding-bottom: 3.6rem;
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 5.4vw, 4rem);
+  }
+
+  .site-header ul {
+    gap: 0.85rem;
+  }
+
+  .site-header nav a {
+    font-size: 0.84rem;
+  }
+
+  .gallery {
+    columns: 2;
+  }
+
+  .platforms,
+  .socials {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -787,14 +1007,36 @@ footer p {
     padding: 0.4rem 0 0.8rem;
   }
 
+  .site-header nav a[aria-current='true']::after {
+    top: 0.2rem;
+    bottom: 0.2rem;
+    left: -0.6rem;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
   .orbit .spin,
   .hero-glow,
   body::before {
     animation: none;
   }
 
+  .hero {
+    padding-top: 2.2rem;
+    padding-bottom: 2.4rem;
+  }
+
+  .crystal-stage,
   .orbit {
-    opacity: 0.28;
+    opacity: 0.4;
+    width: 58vw;
+    right: -16%;
+    top: 0;
+  }
+
+  .lede {
+    font-size: 1.05rem;
   }
 
   .deck,
@@ -804,6 +1046,10 @@ footer p {
   .socials,
   .gallery {
     grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    columns: 1;
   }
 
   .gigs li,

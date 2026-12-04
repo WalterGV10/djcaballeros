@@ -25,9 +25,9 @@ export type Gig = {
 
 export type GalleryFrame = {
   id: string
-  kicker: string
-  title: string
-  tone: 'lime' | 'magenta' | 'ice' | 'amber'
+  src: string
+  alt: string
+  wide?: boolean
 }
 
 export type SocialLink = {

@@ -501,7 +501,16 @@ const MaskedHeading: React.FC<MaskedHeadingProps> = ({
         tweenRef.current = gsap.fromTo(
           states,
           { x: 0, y: size * 0.1, s: 0 },
-          { y: 0, s: 1, duration, stagger: letterDelay, ease: 'expo.out', overwrite: 'auto', onUpdate: renderGlyphs }
+          {
+            y: 0,
+            s: 1,
+            duration,
+            stagger: letterDelay,
+            ease: 'expo.out',
+            overwrite: 'auto',
+            onUpdate: renderGlyphs,
+            onComplete: settle
+          }
         );
         renderGlyphs();
       } else if (reveal === 'blur') {

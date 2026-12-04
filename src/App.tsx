@@ -1,7 +1,8 @@
 import { Booking } from './components/Booking'
 import MaskedHeading from './components/MaskedHeading'
 import { EventList } from './components/EventList'
-import { HeroOrbit } from './components/HeroOrbit'
+import CrystalizedBall from './components/CrystalizedBall'
+import DitherVeil from './components/DitherVeil'
 import { Gallery } from './components/Gallery'
 import { MusicDeck } from './components/MusicDeck'
 import { SiteHeader } from './components/SiteHeader'
@@ -21,7 +22,9 @@ export default function App() {
           <div className="hero-copy">
             <p className="kicker">Guatemala · electrónica</p>
             <div className="name-stage">
-              <HeroOrbit />
+              <div className="crystal-stage">
+                <CrystalizedBall preset="solar" color="#ffe500" />
+              </div>
               <MaskedHeading
                 text="Josué Caballeros"
                 tag="h1"
@@ -29,8 +32,6 @@ export default function App() {
                 src="/masked-heading.mp4"
                 reveal="scale"
                 trigger="view"
-                spotlight
-                spotlightRadius={640}
                 align="left"
                 weight={700}
                 tracking={-0.03}
@@ -86,14 +87,65 @@ export default function App() {
         <SocialBar links={socials} />
         <Booking contact={contact} />
       </main>
+      <section className="veil-close" aria-label="Cierre">
+        <DitherVeil
+          src="https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop"
+          pattern="floyd"
+          pixelSize={2}
+          inkColor="#120f17"
+          paperColor="#f4f1ea"
+          revealRadius={200}
+          softness={0.6}
+          linger={1}
+          fit="contain"
+          rimColor="#a78bfa"
+          palette="duotone"
+          levels={2}
+          contrast={1.15}
+          brightness={0}
+          rim={0}
+          reverse={false}
+          wander={false}
+          clickBurst
+        />
+      </section>
       <footer>
-        <p className="footer-mark">JC</p>
-        <div>
-          <p>DJ Josué Caballeros · Guatemala</p>
-          <p>
-            Booking: <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          </p>
+        <div className="footer-brand">
+          <span className="footer-mark">
+            <img src="/logo-blanco.jpg" alt="" />
+          </span>
+          <div>
+            <p>DJ Josué Caballeros</p>
+          </div>
         </div>
+        <nav aria-label="Pie de página">
+          <p className="footer-label">Secciones</p>
+          <ul>
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          <p className="footer-label">Booking</p>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <ul>
+            {socials.map((link) => (
+              <li key={link.name}>
+                <a
+                  href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noreferrer' : undefined}
+                >
+                  {link.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className="footer-legal">© 2026 Josué Caballeros · Guatemala</p>
       </footer>
     </>
   )
