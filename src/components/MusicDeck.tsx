@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLocale } from '../i18n'
 import type { PlatformLink, Track } from '../types'
 
 type MusicDeckProps = {
@@ -7,6 +8,7 @@ type MusicDeckProps = {
 }
 
 export function MusicDeck({ tracks, platforms }: MusicDeckProps) {
+  const { t } = useLocale()
   const [activeId, setActiveId] = useState<string>(tracks[0]?.id ?? '')
   const [playing, setPlaying] = useState(false)
   const active = tracks.find((track) => track.id === activeId) ?? tracks[0]
@@ -32,8 +34,8 @@ export function MusicDeck({ tracks, platforms }: MusicDeckProps) {
   return (
     <section id="musica" className="panel">
       <div className="section-head">
-        <p className="kicker">Música</p>
-        <h2>Un viaje de atmósfera a euforia.</h2>
+        <p className="kicker">{t.musicKicker}</p>
+        <h2>{t.musicTitle}</h2>
       </div>
       <div className="deck">
         <ol className="tracklist">
@@ -49,8 +51,8 @@ export function MusicDeck({ tracks, platforms }: MusicDeckProps) {
                 >
                   <span>0{index + 1}</span>
                   <span>
-                    <strong>{track.title}</strong>
-                    <small>{track.mood}</small>
+                    <strong>{t.tracks[track.id]?.title ?? track.title}</strong>
+                    <small>{t.tracks[track.id]?.mood ?? track.mood}</small>
                   </span>
                   <span>{track.bpm} bpm</span>
                 </button>
@@ -60,10 +62,10 @@ export function MusicDeck({ tracks, platforms }: MusicDeckProps) {
         </ol>
         {active ? (
           <article className="now-playing" aria-live="polite">
-            <p>{playing ? 'Sonando' : 'En cabina'}</p>
-            <h3>{active.title}</h3>
+            <p>{playing ? t.playing : t.inBooth}</p>
+            <h3>{t.tracks[active.id]?.title ?? active.title}</h3>
             <p>
-              {active.mood} · {active.bpm} bpm
+              {t.tracks[active.id]?.mood ?? active.mood} · {active.bpm} bpm
             </p>
             <div className={playing ? 'wave is-live' : 'wave'} aria-hidden="true">
               {Array.from({ length: 28 }, (_, bar) => (
@@ -74,13 +76,9 @@ export function MusicDeck({ tracks, platforms }: MusicDeckProps) {
               <audio ref={audioRef} src={active.src} preload="none" onEnded={() => setPlaying(false)} />
             ) : null}
             <button type="button" className="book play" onClick={() => setPlaying((value) => !value)}>
-              {playing ? 'Pausar pulso' : 'Escuchar pulso'}
+              {playing ? t.pause : t.listenPulse}
             </button>
-            <p className="fine">
-              {active.src
-                ? 'Reproducción del archivo del set.'
-                : `Pulso de cabina a ${active.bpm} bpm. Cuando haya un mp3, agrégalo en src del tema y este botón lo reproduce.`}
-            </p>
+            <p className="fine">{active.src ? t.fileNote : t.pulseNote(active.bpm)}</p>
           </article>
         ) : null}
       </div>
@@ -90,8 +88,8 @@ export function MusicDeck({ tracks, platforms }: MusicDeckProps) {
             <a href={platform.href} target="_blank" rel="noreferrer">
               <strong>{platform.name}</strong>
               <span>
-                {platform.note}
-                <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                {t.platforms[platform.name] ?? platform.note}
+                <span className="sr-only">{t.newTab}</span>
               </span>
             </a>
           </li>

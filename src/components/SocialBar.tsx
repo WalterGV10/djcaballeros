@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n'
 import type { SocialLink } from '../types'
 
 type SocialBarProps = {
@@ -5,11 +6,12 @@ type SocialBarProps = {
 }
 
 export function SocialBar({ links }: SocialBarProps) {
+  const { t } = useLocale()
   return (
     <section id="redes" className="panel social-panel">
       <div className="section-head">
-        <p className="kicker">Redes</p>
-        <h2>Seguir la noche.</h2>
+        <p className="kicker">{t.socialKicker}</p>
+        <h2>{t.socialTitle}</h2>
       </div>
       <ul className="socials">
         {links.map((link) => (
@@ -21,8 +23,8 @@ export function SocialBar({ links }: SocialBarProps) {
             >
               <strong>{link.name}</strong>
               <span>
-                {link.detail}
-                {link.external ? <span className="sr-only"> (se abre en una pestaña nueva)</span> : null}
+                {t.socials[link.name] ?? link.detail}
+                {link.external ? <span className="sr-only">{t.newTab}</span> : null}
               </span>
             </a>
           </li>

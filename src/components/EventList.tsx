@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n'
 import type { Gig } from '../types'
 
 type EventListProps = {
@@ -5,17 +6,18 @@ type EventListProps = {
 }
 
 export function EventList({ gigs }: EventListProps) {
+  const { t } = useLocale()
   return (
     <section id="eventos" className="panel">
       <div className="section-head">
-        <p className="kicker">Eventos</p>
-        <h2>Próxima pista.</h2>
+        <p className="kicker">{t.eventsKicker}</p>
+        <h2>{t.eventsTitle}</h2>
       </div>
       {gigs.length === 0 ? (
         <div className="agenda-open">
-          <p>Agenda abierta. No hay fechas publicadas todavía.</p>
+          <p>{t.agendaOpen}</p>
           <a className="book" href="#booking">
-            Proponer una fecha
+            {t.proposeDate}
           </a>
         </div>
       ) : (
@@ -32,7 +34,7 @@ export function EventList({ gigs }: EventListProps) {
                   {gig.venue} · {gig.city}
                 </p>
               </div>
-              <span className="status">{gig.status}</span>
+              <span className="status">{t.status[gig.status] ?? gig.status}</span>
             </li>
           ))}
         </ul>

@@ -1512,7 +1512,13 @@ const CrystalizedBall = ({
     };
 
     const onPointerUp = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') onPointerLeave();
+      if (e.pointerType === 'touch') {
+        const spot = locate(e);
+        pointer.x = spot.x;
+        pointer.y = spot.y;
+        pointer.inside = spot.inside;
+        onPointerLeave();
+      }
     };
 
     const onVisibility = () => {

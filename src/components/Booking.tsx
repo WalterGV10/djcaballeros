@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { useLocale } from '../i18n'
 import type { ContactInfo } from '../types'
 
 type BookingProps = {
@@ -6,6 +7,7 @@ type BookingProps = {
 }
 
 export function Booking({ contact }: BookingProps) {
+  const { t } = useLocale()
   const [name, setName] = useState('')
   const [date, setDate] = useState('')
   const [city, setCity] = useState('')
@@ -14,9 +16,9 @@ export function Booking({ contact }: BookingProps) {
   function submit(event: FormEvent) {
     event.preventDefault()
     const body = [
-      `Nombre: ${name}`,
-      `Fecha: ${date || 'por definir'}`,
-      `Ciudad: ${city || 'por definir'}`,
+      `${t.mailName}: ${name}`,
+      `${t.mailDate}: ${date || t.toDefine}`,
+      `${t.mailCity}: ${city || t.toDefine}`,
       '',
       message,
     ].join('\n')
@@ -25,31 +27,31 @@ export function Booking({ contact }: BookingProps) {
   }
 
   const whatsappHref = contact.whatsapp
-    ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent('Hola, quiero consultar una fecha para DJ Josué Caballeros.')}`
+    ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(t.whatsappText)}`
     : ''
 
   return (
     <section id="booking" className="panel">
       <div className="section-head">
-        <p className="kicker">Booking</p>
-        <h2>Cierra la fecha.</h2>
+        <p className="kicker">{t.bookingCta}</p>
+        <h2>{t.bookingTitle}</h2>
       </div>
       <div className="booking-grid">
         <form className="booking-form" onSubmit={submit}>
           <label>
-            Nombre
+            {t.name}
             <input required name="nombre" value={name} onChange={(event) => setName(event.target.value)} />
           </label>
           <label>
-            Fecha del evento
+            {t.eventDate}
             <input type="date" name="fecha" value={date} onChange={(event) => setDate(event.target.value)} />
           </label>
           <label>
-            Ciudad
+            {t.city}
             <input name="ciudad" value={city} onChange={(event) => setCity(event.target.value)} />
           </label>
           <label>
-            Mensaje
+            {t.message}
             <textarea
               required
               name="mensaje"
@@ -59,22 +61,22 @@ export function Booking({ contact }: BookingProps) {
             />
           </label>
           <button className="book" type="submit">
-            Escribir a {contact.email}
+            {t.writeTo(contact.email)}
           </button>
         </form>
         <aside className="booking-aside">
-          <p>El formulario abre tu correo con el mensaje listo.</p>
+          <p>{t.formHint}</p>
           <p>
-            Correo directo:{' '}
+            {t.directMail}{' '}
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
           </p>
           {whatsappHref ? (
             <a className="ghost" href={whatsappHref} target="_blank" rel="noreferrer">
               WhatsApp
-              <span className="sr-only"> (se abre en una pestaña nueva)</span>
+              <span className="sr-only">{t.newTab}</span>
             </a>
           ) : (
-            <p className="fine">WhatsApp se activa al poner el número en los datos de contacto.</p>
+            <p className="fine">{t.whatsappOff}</p>
           )}
         </aside>
       </div>

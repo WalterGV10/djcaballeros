@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Booking } from './components/Booking'
 import MaskedHeading from './components/MaskedHeading'
 import { EventList } from './components/EventList'
@@ -9,23 +10,43 @@ import { MusicDeck } from './components/MusicDeck'
 import { SiteHeader } from './components/SiteHeader'
 import { SocialBar } from './components/SocialBar'
 import { contact, frames, gigs, navItems, platforms, socials, tracks } from './data'
+import { useLocale } from './i18n'
+
+const heroShots = ['stage', 'night', 'mural', 'booth', 'steps', 'walk-c']
 
 export default function App() {
+  const { t } = useLocale()
+  const shots = heroShots.map((id) => frames.find((frame) => frame.id === id)).filter((frame) => frame !== undefined)
+  const [shot, setShot] = useState(0)
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce || shots.length < 2) return undefined
+    const timer = window.setInterval(() => {
+      setShot((current) => (current + 1) % shots.length)
+    }, 3200)
+    return () => window.clearInterval(timer)
+  }, [shots.length])
+
   return (
     <>
       <a className="skip" href="#inicio">
-        Saltar al contenido
+        {t.skip}
       </a>
       <SiteHeader items={navItems} />
       <main>
         <section id="inicio" className="hero">
+          <div className="hero-photo" aria-hidden="true">
+            {shots.map((frame, index) => (
+              <img key={frame.id} src={frame.src} alt="" className={index === shot ? 'is-on' : undefined} />
+            ))}
+          </div>
           <div className="hero-glow" aria-hidden="true" />
+          <div className="crystal-stage">
+            <CrystalizedBall preset="solar" color="#ffe500" />
+          </div>
           <div className="hero-copy">
-            <p className="kicker">Guatemala · electrónica</p>
             <div className="name-stage">
-              <div className="crystal-stage">
-                <CrystalizedBall preset="solar" color="#ffe500" />
-              </div>
               <MaskedHeading
                 text="Josué Caballeros"
                 tag="h1"
@@ -43,52 +64,27 @@ export default function App() {
                 drift={18}
               />
             </div>
-            <p className="lede">
-              Sets inmersivos, bajos que se sienten en el pecho y un diálogo entre
-              la precisión europea y la energía latinoamericana.
-            </p>
-            <div className="hero-actions">
-              <a className="book" href="#musica">
-                Escuchar el mapa
-              </a>
-              <a className="ghost" href="#booking">
-                Reservar fecha
-              </a>
-            </div>
+            <p className="lede">{t.lede}</p>
           </div>
-          <p className="hero-meta">Ciudad de Guatemala · 122–134 bpm · subgrave</p>
         </section>
         <MusicDeck tracks={tracks} platforms={platforms} />
         <EventList gigs={gigs} />
         <section id="bio" className="panel bio">
           <div className="section-head">
-            <p className="kicker">Biografía</p>
-            <h2>La noche que lo cambió.</h2>
+            <p className="kicker">{t.bioKicker}</p>
+            <h2>{t.bioTitle}</h2>
           </div>
           <div className="bio-grid">
-            <p>
-              A los 19 años, en el club Secret Garden de Guatemala, Josué
-              Caballeros entendió la electrónica como comunidad. No estaba en la
-              cabina: estaba en la pista, y la energía se volvió eléctrica.
-            </p>
-            <p>
-              Desde entonces construye sets con narrativa: atmósferas densas,
-              tensión y un clímax eufórico. El subgrave es el puente entre la
-              cabina y el cuerpo. Influencias que reinterpreta: Boris Brejcha,
-              Len Faki y Sam Paganini.
-            </p>
-            <p>
-              Se formó en autogestión, con equipo propio y sets coherentes, lejos
-              de armar la noche solo con hits. Antes de salir, medita y visualiza
-              la pista.
-            </p>
+            {t.bio.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
         </section>
         <Gallery frames={frames} />
         <SocialBar links={socials} />
         <Booking contact={contact} />
       </main>
-      <section className="veil-close" aria-label="Cierre">
+      <section className="veil-close" aria-label={t.veilLabel}>
         <DitherVeil
           src="https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop"
           pattern="floyd"
@@ -113,9 +109,9 @@ export default function App() {
       <footer>
         <div className="footer-waves" aria-hidden="true">
           <SlicedWaves
-            color1="#ffd9a8"
-            color2="#ff5fa2"
-            color3="#5b8cff"
+            color1="#fff4b0"
+            color2="#ffe500"
+            color3="#c8a200"
             ribbons={3}
             spacing={28}
             perspective={0.45}
@@ -148,12 +144,12 @@ export default function App() {
             <p>DJ Josué Caballeros</p>
           </div>
         </div>
-        <nav aria-label="Pie de página">
-          <p className="footer-label">Secciones</p>
+        <nav aria-label={t.footerNav}>
+          <p className="footer-label">{t.footerNav}</p>
           <ul>
             {navItems.map((item) => (
               <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
+                <a href={item.href}>{t.nav[item.href]}</a>
               </li>
             ))}
           </ul>

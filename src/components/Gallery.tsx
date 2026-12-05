@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useLocale } from '../i18n'
 import type { GalleryFrame } from '../types'
 
 type GalleryProps = {
@@ -6,6 +7,7 @@ type GalleryProps = {
 }
 
 export function Gallery({ frames }: GalleryProps) {
+  const { t } = useLocale()
   const [openId, setOpenId] = useState<string | null>(null)
   const open = frames.find((frame) => frame.id === openId) ?? null
 
@@ -26,14 +28,14 @@ export function Gallery({ frames }: GalleryProps) {
   return (
     <section id="galeria" className="panel">
       <div className="section-head">
-        <p className="kicker">Galería</p>
-        <h2>Luz, cuerpo, cabina.</h2>
+        <p className="kicker">{t.galleryKicker}</p>
+        <h2>{t.galleryTitle}</h2>
       </div>
       <ul className="gallery">
         {frames.map((frame) => (
           <li key={frame.id} className={frame.wide ? 'shot is-wide' : 'shot'}>
-            <button type="button" aria-label={frame.alt} onClick={() => setOpenId(frame.id)}>
-              <img src={frame.src} alt={frame.alt} />
+            <button type="button" aria-label={t.alts[frame.id] ?? frame.alt} onClick={() => setOpenId(frame.id)}>
+              <img src={frame.src} alt={t.alts[frame.id] ?? frame.alt} />
             </button>
           </li>
         ))}
@@ -41,10 +43,10 @@ export function Gallery({ frames }: GalleryProps) {
       {open ? (
         <dialog className="lightbox" open onClick={() => setOpenId(null)}>
           <figure onClick={(event) => event.stopPropagation()}>
-            <img src={open.src} alt={open.alt} />
-            <figcaption>{open.alt}</figcaption>
+            <img src={open.src} alt={t.alts[open.id] ?? open.alt} />
+            <figcaption>{t.alts[open.id] ?? open.alt}</figcaption>
             <button type="button" onClick={() => setOpenId(null)}>
-              Cerrar
+              {t.close}
             </button>
           </figure>
         </dialog>
