@@ -20,6 +20,32 @@ export default function App() {
   const [shot, setShot] = useState(0)
 
   useEffect(() => {
+    const nodes = document.querySelectorAll('.panel, .shot, .veil-close, footer, .hero-copy')
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('is-shown')
+          observer.unobserve(entry.target)
+        })
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.08 },
+    )
+    nodes.forEach((node) => observer.observe(node))
+
+    const onScroll = () => {
+      document.documentElement.style.setProperty('--scroll', String(window.scrollY))
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduce || shots.length < 2) return undefined
     const timer = window.setInterval(() => {
@@ -138,7 +164,7 @@ export default function App() {
         </div>
         <div className="footer-brand">
           <span className="footer-mark">
-            <img src="/logo-blanco.jpg" alt="" />
+            <img src="/logo-blanco.webp" alt="" />
           </span>
           <div>
             <p>DJ Josué Caballeros</p>

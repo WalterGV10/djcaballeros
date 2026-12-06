@@ -61,7 +61,7 @@ export function SiteHeader({ items }: SiteHeaderProps) {
     <header className={compact ? 'site-header is-compact' : 'site-header'}>
       <a className="brand" href="#inicio" onClick={close}>
         <span className="brand-mark">
-          <img src="/logo-blanco.jpg" alt="" />
+          <img src="/logo-blanco.webp" alt="" />
         </span>
         <span>Josué Caballeros</span>
       </a>

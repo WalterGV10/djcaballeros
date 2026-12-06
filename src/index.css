@@ -1018,8 +1018,8 @@ footer a:hover {
   overflow: hidden;
   flex: none;
   background: #fff;
-  -webkit-mask-image: url(/logo-blanco.jpg);
-  mask-image: url(/logo-blanco.jpg);
+  -webkit-mask-image: url(/logo-blanco.webp);
+  mask-image: url(/logo-blanco.webp);
   -webkit-mask-size: 128%;
   mask-size: 128%;
   -webkit-mask-position: center;
@@ -1033,12 +1033,31 @@ footer a:hover {
   opacity: 0;
 }
 
-@supports (animation-timeline: view()) {
-  .hero-copy {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 18%;
-  }
+.panel,
+.shot,
+.veil-close,
+footer,
+.hero-copy {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 0.75s ease, transform 0.75s ease !important;
+}
+
+.shot:nth-child(2n) {
+  transition-delay: 0.1s;
+}
+
+.shot:nth-child(3n) {
+  transition-delay: 0.2s;
+}
+
+.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-photo {
+  transform: translate3d(0, calc(var(--scroll, 0) * 0.12px), 0);
 }
 
 @keyframes rise {
@@ -1057,7 +1076,6 @@ footer a:hover {
   *::before,
   *::after {
     animation: none !important;
-    transition: none !important;
   }
 }
 

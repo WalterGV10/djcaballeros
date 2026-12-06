@@ -51,20 +51,20 @@ export const platforms: PlatformLink[] = [
 export const gigs: Gig[] = []
 
 export const frames: GalleryFrame[] = [
-  { id: 'stage', src: '/DSC00572.jpg', alt: 'Josué Caballeros en cabina frente a una pista llena', wide: true },
-  { id: 'shutters', src: '/DSC06544.jpg', alt: 'Retrato con chamarra de cuero frente a una cortina metálica' },
-  { id: 'night', src: '/DSC06618.jpg', alt: 'Josué Caballeros de noche en la calle, mirando el reloj' },
-  { id: 'mural', src: '/DSC06677.jpg', alt: 'Retrato de cuerpo entero frente a un mural' },
-  { id: 'table', src: '/DSC06705.jpg', alt: 'Retrato apoyado en una mesa roja, con lentes de sol' },
-  { id: 'glasses', src: '/DSC06761.jpg', alt: 'Ajuste de lentes frente a un muro con graffiti' },
-  { id: 'lean', src: '/DSC06766.jpg', alt: 'Pose recargada en un muro pintado' },
-  { id: 'smile', src: '/DSC06767.jpg', alt: 'Sonrisa frente al mismo muro de graffiti' },
-  { id: 'brick', src: '/DSC06824.jpg', alt: 'Retrato ajustando los lentes frente a un muro de ladrillo' },
-  { id: 'booth', src: '/DSC_3289.jpg', alt: 'Cabina con CDJ Pioneer y la pista al frente', wide: true },
-  { id: 'steps', src: '/DSC06890.jpg', alt: 'Josué Caballeros sentado en unas escaleras de noche' },
-  { id: 'walk-a', src: '/DSC06774.jpg', alt: 'Retrato de noche en la ciudad' },
-  { id: 'walk-b', src: '/DSC06867.jpg', alt: 'Retrato de cuerpo entero en exterior' },
-  { id: 'walk-c', src: '/DSC06887.jpg', alt: 'Retrato urbano de Josué Caballeros' },
+  { id: 'stage', src: '/DSC00572.webp', alt: 'Josué Caballeros en cabina frente a una pista llena', wide: true },
+  { id: 'shutters', src: '/DSC06544.webp', alt: 'Retrato con chamarra de cuero frente a una cortina metálica' },
+  { id: 'night', src: '/DSC06618.webp', alt: 'Josué Caballeros de noche en la calle, mirando el reloj' },
+  { id: 'mural', src: '/DSC06677.webp', alt: 'Retrato de cuerpo entero frente a un mural' },
+  { id: 'table', src: '/DSC06705.webp', alt: 'Retrato apoyado en una mesa roja, con lentes de sol' },
+  { id: 'glasses', src: '/DSC06761.webp', alt: 'Ajuste de lentes frente a un muro con graffiti' },
+  { id: 'lean', src: '/DSC06766.webp', alt: 'Pose recargada en un muro pintado' },
+  { id: 'smile', src: '/DSC06767.webp', alt: 'Sonrisa frente al mismo muro de graffiti' },
+  { id: 'brick', src: '/DSC06824.webp', alt: 'Retrato ajustando los lentes frente a un muro de ladrillo' },
+  { id: 'booth', src: '/DSC_3289.webp', alt: 'Cabina con CDJ Pioneer y la pista al frente', wide: true },
+  { id: 'steps', src: '/DSC06890.webp', alt: 'Josué Caballeros sentado en unas escaleras de noche' },
+  { id: 'walk-a', src: '/DSC06774.webp', alt: 'Retrato de noche en la ciudad' },
+  { id: 'walk-b', src: '/DSC06867.webp', alt: 'Retrato de cuerpo entero en exterior' },
+  { id: 'walk-c', src: '/DSC06887.webp', alt: 'Retrato urbano de Josué Caballeros' },
 ]
 
 export const socials: SocialLink[] = [
