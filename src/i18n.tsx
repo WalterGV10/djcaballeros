@@ -10,6 +10,8 @@ export type Copy = {
   langLabel: string
   bookingCta: string
   nav: Record<string, string>
+  heroKicker: string
+  heroListen: string
   lede: string
   musicKicker: string
   musicTitle: string
@@ -37,7 +39,6 @@ export type Copy = {
     pitch: string
     platter: string
     motor: string
-    rim: string
     volume: string
     crossfader: string
     master: string
@@ -86,7 +87,6 @@ export type Copy = {
   toDefine: string
   whatsappText: string
   footerNav: string
-  veilLabel: string
   description: string
 }
 
@@ -106,6 +106,8 @@ const es: Copy = {
     '#redes': 'Redes',
     '#booking': 'Booking',
   },
+  heroKicker: 'Electrónica · Guatemala',
+  heroListen: 'Escuchar',
   lede: 'Sets inmersivos, bajos que se sienten en el pecho y un diálogo entre la precisión europea y la energía latinoamericana.',
   musicKicker: 'Música',
   musicTitle: 'Un viaje de atmósfera a euforia.',
@@ -143,7 +145,6 @@ const es: Copy = {
     pitch: 'Tempo',
     platter: 'Vinilo: el centro raya, el borde empuja el tempo',
     motor: 'Arranque del plato',
-    rim: 'Borde del plato',
     volume: 'Volumen del canal',
     crossfader: 'Crossfader',
     master: 'Master',
@@ -216,7 +217,6 @@ const es: Copy = {
   toDefine: 'por definir',
   whatsappText: 'Hola, quiero consultar una fecha para DJ Josué Caballeros.',
   footerNav: 'Secciones',
-  veilLabel: 'Cierre',
   description: 'DJ Josué Caballeros, electrónica desde Guatemala. Sets inmersivos y bajos profundos. Booking abierto.',
 }
 
@@ -236,6 +236,8 @@ const en: Copy = {
     '#redes': 'Social',
     '#booking': 'Booking',
   },
+  heroKicker: 'Electronic · Guatemala',
+  heroListen: 'Listen',
   lede: 'Immersive sets, bass you feel in your chest, and a dialogue between European precision and Latin American energy.',
   musicKicker: 'Music',
   musicTitle: 'A trip from atmosphere to euphoria.',
@@ -272,7 +274,6 @@ const en: Copy = {
     pitch: 'Tempo',
     platter: 'Vinyl: the center scratches, the rim nudges tempo',
     motor: 'Platter start',
-    rim: 'Platter rim',
     volume: 'Channel volume',
     crossfader: 'Crossfader',
     master: 'Master',
@@ -345,7 +346,6 @@ const en: Copy = {
   toDefine: 'to be confirmed',
   whatsappText: 'Hi, I want to ask about a date for DJ Josué Caballeros.',
   footerNav: 'Sections',
-  veilLabel: 'Close',
   description: 'DJ Josué Caballeros, electronic music from Guatemala. Immersive sets and deep bass. Booking open.',
 }
 

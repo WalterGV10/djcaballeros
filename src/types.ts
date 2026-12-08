@@ -1,7 +1,5 @@
 export type Track = {
   id: string
-  title: string
-  mood: string
   bpm: number
   /** Archivo en public/ o URL. Si falta, la cabina usa un pulso al tempo. */
   src?: string
@@ -10,7 +8,6 @@ export type Track = {
 export type PlatformLink = {
   name: string
   href: string
-  note: string
 }
 
 export type Gig = {
@@ -33,13 +30,7 @@ export type GalleryFrame = {
 export type SocialLink = {
   name: string
   href: string
-  detail: string
   external?: boolean
-}
-
-export type NavItem = {
-  href: string
-  label: string
 }
 
 export type ContactInfo = {

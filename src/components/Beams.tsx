@@ -674,5 +674,3 @@ export const Beams = ({
     </div>
   );
 };
-
-export default Beams;

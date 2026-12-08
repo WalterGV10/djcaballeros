@@ -2,7 +2,6 @@ import type {
   ContactInfo,
   GalleryFrame,
   Gig,
-  NavItem,
   PlatformLink,
   SocialLink,
   Track,
@@ -13,38 +12,35 @@ export const contact: ContactInfo = {
   whatsapp: '',
 }
 
-export const navItems: NavItem[] = [
-  { href: '#musica', label: 'Música' },
-  { href: '#cabina', label: 'Cabina' },
-  { href: '#eventos', label: 'Eventos' },
-  { href: '#bio', label: 'Bio' },
-  { href: '#galeria', label: 'Galería' },
-  { href: '#redes', label: 'Redes' },
-  { href: '#booking', label: 'Booking' },
-]
+export const navItems = [
+  '#musica',
+  '#cabina',
+  '#eventos',
+  '#bio',
+  '#galeria',
+  '#redes',
+  '#booking',
+] as const
 
 export const tracks: Track[] = [
-  { id: 'atm', title: 'Apertura densa', mood: 'Atmósfera', bpm: 122 },
-  { id: 'groove', title: 'Diálogo Europa / Latam', mood: 'Groove', bpm: 128 },
-  { id: 'sub', title: 'Subgrave en el pecho', mood: 'Bajo', bpm: 130 },
-  { id: 'peak', title: 'Clímax de pista', mood: 'Pico', bpm: 134 },
+  { id: 'atm', bpm: 122 },
+  { id: 'groove', bpm: 128 },
+  { id: 'sub', bpm: 130 },
+  { id: 'peak', bpm: 134 },
 ]
 
 export const platforms: PlatformLink[] = [
   {
     name: 'Spotify',
     href: 'https://open.spotify.com/search/Josu%C3%A9%20Caballeros',
-    note: 'Búsqueda del artista',
   },
   {
     name: 'SoundCloud',
     href: 'https://soundcloud.com/search?q=Josue%20Caballeros',
-    note: 'Sets y demos',
   },
   {
     name: 'YouTube',
     href: 'https://www.youtube.com/results?search_query=DJ+Josu%C3%A9+Caballeros',
-    note: 'Visuales y sesiones',
   },
 ]
 
@@ -69,13 +65,12 @@ export const frames: GalleryFrame[] = [
 ]
 
 export const socials: SocialLink[] = [
-  { name: 'Instagram', href: '#booking', detail: 'Handle en preparación' },
-  { name: 'TikTok', href: '#booking', detail: 'Handle en preparación' },
-  { name: 'Facebook', href: '#booking', detail: 'Página en preparación' },
+  { name: 'Instagram', href: '#booking' },
+  { name: 'TikTok', href: '#booking' },
+  { name: 'Facebook', href: '#booking' },
   {
     name: 'YouTube',
     href: 'https://www.youtube.com/results?search_query=DJ+Josu%C3%A9+Caballeros',
-    detail: 'Sesiones',
     external: true,
   },
 ]

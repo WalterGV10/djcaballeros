@@ -48,6 +48,8 @@ export function DjMixer() {
     let mixer: Mixer | null = null
     let alive = true
     let frame = 0
+    let onScreen = false
+    let started = false
 
     const paint = (deck: Deck, side: 'a' | 'b') => {
       const canvas = waveRefs.current[side]
@@ -104,13 +106,21 @@ export function DjMixer() {
 
     const draw = () => {
       if (!alive || !mixer) return
+      frame = 0
       paint(mixer.a, 'a')
       paint(mixer.b, 'b')
+      if (onScreen) frame = requestAnimationFrame(draw)
+    }
+
+    const kick = () => {
+      if (!alive || !mixer || frame) return
       frame = requestAnimationFrame(draw)
     }
 
-    // La cabina enciende cuando el visitante llega, no al cargar la página.
+    // La cabina enciende cerca de la sección, no al cargar la página.
     const start = () => {
+      if (started) return
+      started = true
       Mixer.create()
         .then((created) => {
           if (!alive) {
@@ -120,7 +130,7 @@ export function DjMixer() {
           mixer = created
           mixerRef.current = created
           setReady(true)
-          frame = requestAnimationFrame(draw)
+          kick()
         })
         .catch(() => setError('audio'))
     }
@@ -130,15 +140,16 @@ export function DjMixer() {
     if (node && 'IntersectionObserver' in window) {
       observer = new IntersectionObserver(
         (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            observer?.disconnect()
-            start()
-          }
+          onScreen = entries.some((entry) => entry.isIntersecting)
+          if (!onScreen) return
+          start()
+          kick()
         },
-        { rootMargin: '1200px' },
+        { rootMargin: '160px' },
       )
       observer.observe(node)
     } else {
+      onScreen = true
       start()
     }
 

@@ -1,9 +1,6 @@
 import { useEffect } from 'react'
 import { Booking } from './components/Booking'
-import MaskedHeading from './components/MaskedHeading'
 import { EventList } from './components/EventList'
-import CrystalizedBall from './components/CrystalizedBall'
-import DitherVeil from './components/DitherVeil'
 import { DjMixer } from './components/DjMixer'
 import { HeroLights } from './components/HeroLights'
 import { HeroPioneer } from './components/HeroPioneer'
@@ -19,7 +16,11 @@ export default function App() {
   const { t } = useLocale()
 
   useEffect(() => {
-    const nodes = document.querySelectorAll('.panel, .shot, .veil-close, footer, .hero-copy')
+    const nodes = [...document.querySelectorAll('.panel, .shot, footer, .hero-copy')]
+    const nearView = (el: Element) => {
+      const box = el.getBoundingClientRect()
+      return box.bottom > 0 && box.top < window.innerHeight * 1.18
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -28,9 +29,12 @@ export default function App() {
           observer.unobserve(entry.target)
         })
       },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.08 },
+      { rootMargin: '0px 0px 18% 0px', threshold: 0 },
     )
-    nodes.forEach((node) => observer.observe(node))
+    nodes.forEach((node) => {
+      if (nearView(node)) node.classList.add('is-shown')
+      else observer.observe(node)
+    })
     return () => observer.disconnect()
   }, [])
 
@@ -44,35 +48,21 @@ export default function App() {
         <section id="inicio" className="hero">
           <HeroLights />
           <HeroPioneer />
-          <div className="crystal-stage">
-            <CrystalizedBall preset="frost" color="#5ce8ff" />
-          </div>
           <div className="hero-copy">
-            <div className="name-stage">
-              <MaskedHeading
-                text="Josué Caballeros"
-                tag="h1"
-                mediaType="video"
-                src="/masked-heading.mp4"
-                reveal="scale"
-                trigger="view"
-                align="right"
-                weight={700}
-                tracking={-0.03}
-                lineHeight={1.02}
-                textScale={0.2}
-                fillScale={1.25}
-                parallax={26}
-                drift={18}
-                brightness={1.55}
-                tint="#d7f7ff"
-                outline
-                outlineColor="#ecfbff"
-                outlineWidth={2.4}
-                className="hero-name"
-              />
-            </div>
+            <p className="kicker hero-kicker">{t.heroKicker}</p>
+            <h1>
+              <span>Josué</span>
+              <span>Caballeros</span>
+            </h1>
             <p className="lede">{t.lede}</p>
+            <div className="hero-actions">
+              <a className="book" href="#booking">
+                {t.bookingCta}
+              </a>
+              <a className="ghost" href="#musica">
+                {t.heroListen}
+              </a>
+            </div>
           </div>
         </section>
         <MusicDeck tracks={tracks} platforms={platforms} />
@@ -99,57 +89,9 @@ export default function App() {
         <SocialBar links={socials} />
         <Booking contact={contact} />
       </main>
-      <section className="veil-close" aria-label={t.veilLabel}>
-        <DitherVeil
-          src="https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop"
-          pattern="floyd"
-          pixelSize={2}
-          inkColor="#0a1014"
-          paperColor="#e8f4f8"
-          revealRadius={200}
-          softness={0.6}
-          linger={1}
-          fit="contain"
-          rimColor="#5ce8ff"
-          palette="duotone"
-          levels={2}
-          contrast={1.15}
-          brightness={0}
-          rim={0}
-          reverse={false}
-          wander={false}
-          clickBurst
-        />
-      </section>
       <footer>
         <div className="footer-waves" aria-hidden="true">
-          <SlicedWaves
-            color1="#b8f6ff"
-            color2="#5ce8ff"
-            color3="#1a7a94"
-            ribbons={3}
-            spacing={28}
-            perspective={0.45}
-            blur={0.6}
-            glow={1}
-            position={0.78}
-            mouseInteraction
-            barWidth={0.5}
-            ribbonHeight={0.26}
-            spread={0.1}
-            amplitude={0.1}
-            frequency={1}
-            curve={0.5}
-            slices={0}
-            speed={1}
-            brightness={1.25}
-            rotation={0}
-            grain={0.08}
-            fade={0}
-            opacity={1}
-            intro
-            lightMode={false}
-          />
+          <SlicedWaves color1="#b8f6ff" color2="#5ce8ff" color3="#1a7a94" />
         </div>
         <div className="footer-brand">
           <span className="footer-mark">
@@ -162,9 +104,9 @@ export default function App() {
         <nav aria-label={t.footerNav}>
           <p className="footer-label">{t.footerNav}</p>
           <ul>
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{t.nav[item.href]}</a>
+            {navItems.map((href) => (
+              <li key={href}>
+                <a href={href}>{t.nav[href]}</a>
               </li>
             ))}
           </ul>

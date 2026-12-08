@@ -8,7 +8,7 @@ type SocialBarProps = {
 export function SocialBar({ links }: SocialBarProps) {
   const { t } = useLocale()
   return (
-    <section id="redes" className="panel social-panel">
+    <section id="redes" className="panel">
       <div className="section-head">
         <p className="kicker">{t.socialKicker}</p>
         <h2>{t.socialTitle}</h2>
@@ -23,7 +23,7 @@ export function SocialBar({ links }: SocialBarProps) {
             >
               <strong>{link.name}</strong>
               <span>
-                {t.socials[link.name] ?? link.detail}
+                {t.socials[link.name] ?? link.name}
                 {link.external ? <span className="sr-only">{t.newTab}</span> : null}
               </span>
             </a>

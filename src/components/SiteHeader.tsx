@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useLocale } from '../i18n'
-import type { NavItem } from '../types'
 
 type SiteHeaderProps = {
-  items: NavItem[]
+  items: readonly string[]
 }
 
 export function SiteHeader({ items }: SiteHeaderProps) {
@@ -27,28 +26,54 @@ export function SiteHeader({ items }: SiteHeaderProps) {
   }, [open])
 
   useEffect(() => {
-    const sections = ['inicio', ...items.map((item) => item.href.slice(1))]
+    const sections = ['inicio', ...items.map((href) => href.slice(1))]
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null)
 
+    let navFrame = 0
+    let pendingNav = ''
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible?.target.id) setCurrent(`#${visible.target.id}`)
+        if (!visible?.target.id) return
+        pendingNav = `#${visible.target.id}`
+        if (navFrame) return
+        navFrame = requestAnimationFrame(() => {
+          navFrame = 0
+          const next = pendingNav
+          setCurrent((current) => (current === next ? current : next))
+        })
       },
       { rootMargin: '-30% 0px -55% 0px', threshold: [0.15, 0.4] },
     )
 
     sections.forEach((section) => observer.observe(section))
 
-    const onScroll = () => setCompact(window.scrollY > 28)
+    const nativeCompact = typeof CSS !== 'undefined' && CSS.supports('animation-timeline', 'scroll()')
+    if (nativeCompact) {
+      return () => {
+        observer.disconnect()
+        cancelAnimationFrame(navFrame)
+      }
+    }
+
+    let frame = 0
+    const onScroll = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        setCompact(window.scrollY > 28)
+      })
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => {
       observer.disconnect()
+      cancelAnimationFrame(navFrame)
+      cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
     }
   }, [items])
@@ -67,15 +92,15 @@ export function SiteHeader({ items }: SiteHeaderProps) {
       </a>
       <nav id="site-nav" className={open ? 'is-open' : undefined} aria-label={t.navLabel}>
         <ul>
-          {items.map((item) => (
-            <li key={item.href}>
+          {items.map((href) => (
+            <li key={href}>
               <a
-                href={item.href}
-                className={item.href === '#booking' ? 'nav-booking' : undefined}
-                aria-current={current === item.href ? 'true' : undefined}
+                href={href}
+                className={href === '#booking' ? 'nav-booking' : undefined}
+                aria-current={current === href ? 'true' : undefined}
                 onClick={close}
               >
-                {t.nav[item.href]}
+                {t.nav[href]}
               </a>
             </li>
           ))}

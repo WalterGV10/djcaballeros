@@ -51,8 +51,8 @@ export function MusicDeck({ tracks, platforms }: MusicDeckProps) {
                 >
                   <span>0{index + 1}</span>
                   <span>
-                    <strong>{t.tracks[track.id]?.title ?? track.title}</strong>
-                    <small>{t.tracks[track.id]?.mood ?? track.mood}</small>
+                    <strong>{t.tracks[track.id]?.title ?? track.id}</strong>
+                    <small>{t.tracks[track.id]?.mood}</small>
                   </span>
                   <span>{track.bpm} bpm</span>
                 </button>
@@ -63,9 +63,9 @@ export function MusicDeck({ tracks, platforms }: MusicDeckProps) {
         {active ? (
           <article className="now-playing" aria-live="polite">
             <p>{playing ? t.playing : t.inBooth}</p>
-            <h3>{t.tracks[active.id]?.title ?? active.title}</h3>
+            <h3>{t.tracks[active.id]?.title ?? active.id}</h3>
             <p>
-              {t.tracks[active.id]?.mood ?? active.mood} · {active.bpm} bpm
+              {[t.tracks[active.id]?.mood, `${active.bpm} bpm`].filter(Boolean).join(' · ')}
             </p>
             <div className={playing ? 'wave is-live' : 'wave'} aria-hidden="true">
               {Array.from({ length: 28 }, (_, bar) => (
@@ -88,7 +88,7 @@ export function MusicDeck({ tracks, platforms }: MusicDeckProps) {
             <a href={platform.href} target="_blank" rel="noreferrer">
               <strong>{platform.name}</strong>
               <span>
-                {t.platforms[platform.name] ?? platform.note}
+                {t.platforms[platform.name] ?? platform.name}
                 <span className="sr-only">{t.newTab}</span>
               </span>
             </a>

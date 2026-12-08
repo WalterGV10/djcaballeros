@@ -30,7 +30,7 @@
   place-items: center;
   width: 2.1rem;
   height: 2.1rem;
-  background: var(--lime);
+  background: var(--accent);
   color: var(--ink-on-accent);
   font-family: var(--display);
   font-size: 1.25rem;
@@ -56,7 +56,7 @@
 }
 
 .dj-deck-bpm {
-  color: var(--lime);
+  color: var(--accent);
   font-family: var(--display);
   font-size: 1.5rem;
   font-variant-numeric: tabular-nums;
@@ -102,7 +102,7 @@
 }
 
 .dj-motor.is-on::after {
-  background: var(--lime);
+  background: var(--accent);
   box-shadow: 0 0 10px rgba(92, 232, 255, 0.55);
 }
 
@@ -127,7 +127,7 @@
 
 .dj-platter.is-cut {
   box-shadow:
-    inset 0 0 0 1px var(--lime),
+    inset 0 0 0 1px var(--accent),
     0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
@@ -216,7 +216,7 @@
   direction: rtl;
   width: 1.6rem;
   height: 12rem;
-  accent-color: var(--lime);
+  accent-color: var(--accent);
 }
 
 .dj-pitch-value {
@@ -249,13 +249,13 @@
 }
 
 .dj-pad:hover {
-  border-color: var(--lime);
-  color: var(--lime);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .dj-pad.dj-play.is-on {
-  background: var(--lime);
-  border-color: var(--lime);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--ink-on-accent);
 }
 
@@ -288,7 +288,7 @@
 }
 
 .dj-channel-id {
-  color: var(--lime);
+  color: var(--accent);
   font-family: var(--display);
   font-size: 1.1rem;
   letter-spacing: 0.12em;
@@ -330,7 +330,7 @@
   width: 2px;
   height: 30%;
   border-radius: 2px;
-  background: var(--lime);
+  background: var(--accent);
   transform: rotate(var(--rot));
   transform-origin: 50% 127%;
 }
@@ -357,7 +357,7 @@
   direction: rtl;
   width: 1.6rem;
   height: 8.5rem;
-  accent-color: var(--lime);
+  accent-color: var(--accent);
 }
 
 .dj-meter {
@@ -378,7 +378,7 @@
   height: 100%;
   background: repeating-linear-gradient(
     to top,
-    var(--lime) 0 5px,
+    var(--accent) 0 5px,
     transparent 5px 7px
   );
   transform: scaleY(0);
@@ -405,7 +405,7 @@
 .dj-crossfader input,
 .dj-master input {
   width: 100%;
-  accent-color: var(--lime);
+  accent-color: var(--accent);
 }
 
 .dj-master span {

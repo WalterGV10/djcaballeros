@@ -223,7 +223,7 @@ export function Gallery({ frames }: GalleryProps) {
         </>
       ) : null}
       </div>
-      {/* Fuera del panel: `content-visibility` lo atraparía y no cubriría la pantalla. */}
+      {/* El overlay va al body para que un `position: fixed` cubra toda la pantalla. */}
       {open && openIndex !== null
         ? createPortal(
             <dialog
