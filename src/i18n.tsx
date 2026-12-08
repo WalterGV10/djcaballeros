@@ -22,6 +22,34 @@ export type Copy = {
   newTab: string
   tracks: Record<string, { title: string; mood: string }>
   platforms: Record<string, string>
+  djKicker: string
+  djTitle: string
+  dj: {
+    empty: string
+    play: string
+    pause: string
+    cue: string
+    sync: string
+    load: string
+    demo: string
+    demoA: string
+    demoB: string
+    pitch: string
+    platter: string
+    motor: string
+    rim: string
+    volume: string
+    crossfader: string
+    master: string
+    filter: string
+    low: string
+    mid: string
+    high: string
+    hint: string
+    booting: string
+    badFile: string
+    unsupported: string
+  }
   eventsKicker: string
   eventsTitle: string
   agendaOpen: string
@@ -32,6 +60,13 @@ export type Copy = {
   bio: [string, string, string]
   galleryKicker: string
   galleryTitle: string
+  galleryLayout: string
+  galleryVertical: string
+  galleryHorizontal: string
+  galleryMovePrev: string
+  galleryMoveNext: string
+  galleryPrev: string
+  galleryNext: string
   alts: Record<string, string>
   socialKicker: string
   socialTitle: string
@@ -64,6 +99,7 @@ const es: Copy = {
   bookingCta: 'Booking',
   nav: {
     '#musica': 'Música',
+    '#cabina': 'Cabina',
     '#eventos': 'Eventos',
     '#bio': 'Bio',
     '#galeria': 'Galería',
@@ -92,6 +128,34 @@ const es: Copy = {
     SoundCloud: 'Sets y demos',
     YouTube: 'Visuales y sesiones',
   },
+  djKicker: 'Cabina',
+  djTitle: 'Mezcla en los dos platos.',
+  dj: {
+    empty: 'Plato vacío',
+    play: 'Play',
+    pause: 'Pausa',
+    cue: 'Cue',
+    sync: 'Sync',
+    load: 'Cargar',
+    demo: 'Demo',
+    demoA: 'Loop de prueba · 126',
+    demoB: 'Loop de prueba · 132',
+    pitch: 'Tempo',
+    platter: 'Vinilo: el centro raya, el borde empuja el tempo',
+    motor: 'Arranque del plato',
+    rim: 'Borde del plato',
+    volume: 'Volumen del canal',
+    crossfader: 'Crossfader',
+    master: 'Master',
+    filter: 'Filtro',
+    low: 'Graves',
+    mid: 'Medios',
+    high: 'Agudos',
+    hint: 'Pulsa Demo o carga un mp3. El centro del vinilo raya; el borde empuja el tempo. El crossfader pasa de un plato al otro.',
+    booting: 'Encendiendo la cabina…',
+    badFile: 'No se pudo leer ese archivo. Prueba con un mp3 o un wav.',
+    unsupported: 'Tu navegador no permite esta cabina. Prueba con Chrome, Edge o Firefox.',
+  },
   eventsKicker: 'Eventos',
   eventsTitle: 'Próxima pista.',
   agendaOpen: 'Agenda abierta. No hay fechas publicadas todavía.',
@@ -106,6 +170,13 @@ const es: Copy = {
   ],
   galleryKicker: 'Galería',
   galleryTitle: 'Luz, cuerpo, cabina.',
+  galleryLayout: 'Formato de la galería',
+  galleryVertical: 'Vertical',
+  galleryHorizontal: 'Horizontal',
+  galleryMovePrev: 'Mover a la izquierda',
+  galleryMoveNext: 'Mover a la derecha',
+  galleryPrev: 'Foto anterior',
+  galleryNext: 'Foto siguiente',
   alts: {
     stage: 'Josué Caballeros en cabina frente a una pista llena',
     shutters: 'Retrato con chamarra de cuero frente a una cortina metálica',
@@ -158,6 +229,7 @@ const en: Copy = {
   bookingCta: 'Booking',
   nav: {
     '#musica': 'Music',
+    '#cabina': 'Booth',
     '#eventos': 'Events',
     '#bio': 'Bio',
     '#galeria': 'Gallery',
@@ -185,6 +257,34 @@ const en: Copy = {
     SoundCloud: 'Sets and demos',
     YouTube: 'Visuals and sessions',
   },
+  djKicker: 'Booth',
+  djTitle: 'Mix on both decks.',
+  dj: {
+    empty: 'Empty deck',
+    play: 'Play',
+    pause: 'Pause',
+    cue: 'Cue',
+    sync: 'Sync',
+    load: 'Load',
+    demo: 'Demo',
+    demoA: 'Test loop · 126',
+    demoB: 'Test loop · 132',
+    pitch: 'Tempo',
+    platter: 'Vinyl: the center scratches, the rim nudges tempo',
+    motor: 'Platter start',
+    rim: 'Platter rim',
+    volume: 'Channel volume',
+    crossfader: 'Crossfader',
+    master: 'Master',
+    filter: 'Filter',
+    low: 'Low',
+    mid: 'Mid',
+    high: 'High',
+    hint: 'Hit Demo or load an mp3. The vinyl center scratches; the rim nudges tempo. The crossfader moves between decks.',
+    booting: 'Powering up the booth…',
+    badFile: 'That file could not be read. Try an mp3 or a wav.',
+    unsupported: 'Your browser does not support this booth. Try Chrome, Edge, or Firefox.',
+  },
   eventsKicker: 'Events',
   eventsTitle: 'Next floor.',
   agendaOpen: 'Dates open. Nothing is published yet.',
@@ -199,6 +299,13 @@ const en: Copy = {
   ],
   galleryKicker: 'Gallery',
   galleryTitle: 'Light, body, booth.',
+  galleryLayout: 'Gallery layout',
+  galleryVertical: 'Vertical',
+  galleryHorizontal: 'Horizontal',
+  galleryMovePrev: 'Move left',
+  galleryMoveNext: 'Move right',
+  galleryPrev: 'Previous photo',
+  galleryNext: 'Next photo',
   alts: {
     stage: 'Josué Caballeros in the booth in front of a full floor',
     shutters: 'Portrait in a leather jacket in front of a metal shutter',
@@ -262,7 +369,10 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale
-    document.querySelector('meta[name="description"]')?.setAttribute('content', dictionaries[locale].description)
+    const description = dictionaries[locale].description
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description)
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description)
     localStorage.setItem('locale', locale)
   }, [locale])
 

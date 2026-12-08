@@ -1,0 +1,461 @@
+.dj {
+  margin-top: 2.6rem;
+}
+
+.dj-decks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.dj-deck {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.15rem 1.15rem 1.2rem;
+  background:
+    linear-gradient(180deg, #161616 0%, #0c0c0c 42%, #090909 100%);
+  border: 1px solid #262626;
+}
+
+.dj-deck-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.dj-deck-id {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  background: var(--lime);
+  color: var(--ink-on-accent);
+  font-family: var(--display);
+  font-size: 1.25rem;
+}
+
+.dj-deck-meta {
+  display: grid;
+  min-width: 0;
+}
+
+.dj-deck-meta strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.dj-deck-meta span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dj-deck-bpm {
+  color: var(--lime);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.dj-wave {
+  display: block;
+  width: 100%;
+  height: 92px;
+  background:
+    linear-gradient(#070707, #050505);
+  border: 1px solid #222;
+  cursor: pointer;
+}
+
+.dj-deck-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.dj-motor {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid #333;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 35%, #3a3a3a, #141414 68%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  position: relative;
+}
+
+.dj-motor::after {
+  content: '';
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: #2a2a2a;
+  box-shadow: 0 0 0 2px #111;
+}
+
+.dj-motor.is-on::after {
+  background: var(--lime);
+  box-shadow: 0 0 10px rgba(92, 232, 255, 0.55);
+}
+
+.dj-platter {
+  position: relative;
+  width: min(100%, 16.5rem);
+  justify-self: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #1a1a1a 0 86%, #2c2c2c 86% 100%);
+  box-shadow:
+    inset 0 0 0 1px #3a3a3a,
+    0 10px 28px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+  touch-action: none;
+}
+
+.dj-platter:active {
+  cursor: grabbing;
+}
+
+.dj-platter.is-cut {
+  box-shadow:
+    inset 0 0 0 1px var(--lime),
+    0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.dj-platter-face {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #050505 0 4.2%, #5ce8ff 4.2% 18%, #0c0c0c 18.1% 19%, transparent 19.2%),
+    repeating-radial-gradient(circle at 50% 50%, #0a0a0a 0 1px, #151515 1px 3px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.dj-platter-strobe {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    #5ce8ff 0 2deg,
+    transparent 2deg 10deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 73%, #000 74% 78%, transparent 79%);
+  mask: radial-gradient(circle, transparent 73%, #000 74% 78%, transparent 79%);
+  opacity: 0.55;
+}
+
+.dj-platter.is-on .dj-platter-strobe {
+  opacity: 1;
+}
+
+.dj-spindle {
+  position: absolute;
+  inset: 47.5%;
+  z-index: 1;
+  border-radius: 50%;
+  background: #050505;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.dj-arm {
+  position: absolute;
+  top: 5%;
+  right: 7%;
+  z-index: 2;
+  width: 44%;
+  height: 10px;
+  transform-origin: 92% 50%;
+  transform: rotate(-28deg);
+  pointer-events: none;
+  transition: transform 0.4s ease;
+}
+
+.dj-arm::before {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: -7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #4a4a4a, #1a1a1a);
+  box-shadow: 0 0 0 2px #0a0a0a;
+}
+
+.dj-arm::after {
+  content: '';
+  position: absolute;
+  inset: 0 10px 0 0;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #8a8a8a, #3a3a3a);
+}
+
+.dj-platter.is-on .dj-arm {
+  transform: rotate(14deg);
+}
+
+.dj-pitch {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.dj-pitch input {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 1.6rem;
+  height: 12rem;
+  accent-color: var(--lime);
+}
+
+.dj-pitch-value {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dj-transport {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.dj-pad {
+  display: grid;
+  place-items: center;
+  min-height: 2.7rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--line);
+  background: #141414;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.dj-pad:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.dj-pad.dj-play.is-on {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink-on-accent);
+}
+
+.dj-pad.dj-load {
+  position: relative;
+  overflow: hidden;
+}
+
+.dj-pad.dj-load input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dj-mixer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  padding: 1.15rem 1rem 1.2rem;
+  background:
+    linear-gradient(180deg, #161616 0%, #0c0c0c 100%);
+  border: 1px solid #262626;
+}
+
+.dj-channel {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: center;
+}
+
+.dj-channel-id {
+  color: var(--lime);
+  font-family: var(--display);
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+}
+
+.dj-knob {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  width: 100%;
+}
+
+.dj-knob > span {
+  color: var(--muted);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.dj-dial {
+  --rot: 0deg;
+  position: relative;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 0.5turn, #2a2a2a, #111 40%, #3a3a3a 70%, #2a2a2a),
+    radial-gradient(circle at 38% 32%, #4a4a4a, #161616 62%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.dj-dial::before {
+  content: '';
+  position: absolute;
+  top: 12%;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 30%;
+  border-radius: 2px;
+  background: var(--lime);
+  transform: rotate(var(--rot));
+  transform-origin: 50% 127%;
+}
+
+.dj-dial input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  appearance: none;
+}
+
+.dj-fader {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.3rem;
+}
+
+.dj-fader input {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 1.6rem;
+  height: 8.5rem;
+  accent-color: var(--lime);
+}
+
+.dj-meter {
+  display: block;
+  width: 7px;
+  height: 8.5rem;
+  background: repeating-linear-gradient(
+    to top,
+    #1a1a1a 0 5px,
+    transparent 5px 7px
+  );
+  overflow: hidden;
+}
+
+.dj-meter span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    to top,
+    var(--lime) 0 5px,
+    transparent 5px 7px
+  );
+  transform: scaleY(0);
+  transform-origin: bottom;
+}
+
+.dj-crossfader,
+.dj-master {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: stretch;
+  gap: 0.35rem;
+}
+
+.dj-cross-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+}
+
+.dj-crossfader input,
+.dj-master input {
+  width: 100%;
+  accent-color: var(--lime);
+}
+
+.dj-master span {
+  color: var(--muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.dj-note {
+  margin-top: 1rem;
+}
+
+@media (max-width: 1200px) {
+  .dj-decks {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dj-mixer {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+@media (max-width: 860px) {
+  .dj-decks {
+    grid-template-columns: 1fr;
+  }
+
+  .dj-deck-body {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .dj-platter {
+    width: min(100%, 12.5rem);
+  }
+
+  .dj-motor {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .dj-pitch input {
+    height: 9rem;
+  }
+
+  .dj-pad {
+    min-height: 2.9rem;
+    padding: 0 0.2rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+  }
+}

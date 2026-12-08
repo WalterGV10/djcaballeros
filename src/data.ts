@@ -15,6 +15,7 @@ export const contact: ContactInfo = {
 
 export const navItems: NavItem[] = [
   { href: '#musica', label: 'Música' },
+  { href: '#cabina', label: 'Cabina' },
   { href: '#eventos', label: 'Eventos' },
   { href: '#bio', label: 'Bio' },
   { href: '#galeria', label: 'Galería' },
@@ -60,11 +61,11 @@ export const frames: GalleryFrame[] = [
   { id: 'lean', src: '/DSC06766.webp', alt: 'Pose recargada en un muro pintado' },
   { id: 'smile', src: '/DSC06767.webp', alt: 'Sonrisa frente al mismo muro de graffiti' },
   { id: 'brick', src: '/DSC06824.webp', alt: 'Retrato ajustando los lentes frente a un muro de ladrillo' },
-  { id: 'booth', src: '/DSC_3289.webp', alt: 'Cabina con CDJ Pioneer y la pista al frente', wide: true },
   { id: 'steps', src: '/DSC06890.webp', alt: 'Josué Caballeros sentado en unas escaleras de noche' },
   { id: 'walk-a', src: '/DSC06774.webp', alt: 'Retrato de noche en la ciudad' },
   { id: 'walk-b', src: '/DSC06867.webp', alt: 'Retrato de cuerpo entero en exterior' },
   { id: 'walk-c', src: '/DSC06887.webp', alt: 'Retrato urbano de Josué Caballeros' },
+  { id: 'booth', src: '/DSC_3289.webp', alt: 'Cabina con CDJ Pioneer y la pista al frente', wide: true },
 ]
 
 export const socials: SocialLink[] = [
