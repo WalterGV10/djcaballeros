@@ -6,8 +6,13 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const publicDir = path.join(root, 'public')
 const width = 1200
 const height = 630
-const logoSize = 300
+const portraitSrc = 'DSC06544.webp'
 
+const photo = await sharp(path.join(publicDir, portraitSrc))
+  .resize(width, height, { fit: 'cover', position: 'attention' })
+  .toBuffer()
+
+const logoSize = 88
 const logo = await sharp(path.join(publicDir, 'logo-blanco.webp'))
   .resize(logoSize, logoSize, {
     fit: 'contain',
@@ -16,16 +21,31 @@ const logo = await sharp(path.join(publicDir, 'logo-blanco.webp'))
   .png()
   .toBuffer()
 
-const card = Buffer.from(`<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="100%" height="100%" fill="#07090c"/>
+const overlay = Buffer.from(`<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07090c" stop-opacity="0.82"/>
+      <stop offset="55%" stop-color="#07090c" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#07090c" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#07090c" stop-opacity="0.92"/>
+      <stop offset="70%" stop-color="#07090c" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g)"/>
+  <rect width="100%" height="100%" fill="url(#b)"/>
   <rect x="0" y="0" width="8" height="${height}" fill="#5ce8ff"/>
-  <text x="500" y="276" fill="#eef4f7" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700">DJ JOSUÉ CABALLEROS</text>
-  <text x="500" y="328" fill="#8b959e" font-family="Arial, Helvetica, sans-serif" font-size="26">Electrónica desde Guatemala</text>
-  <text x="500" y="378" fill="#5ce8ff" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="3">BOOKING ABIERTO</text>
+  <text x="132" y="478" fill="#eef4f7" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700">DJ JOSUÉ CABALLEROS</text>
+  <text x="132" y="528" fill="#8b959e" font-family="Arial, Helvetica, sans-serif" font-size="28">Electrónica desde Guatemala</text>
+  <text x="132" y="574" fill="#5ce8ff" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="4">BOOKING ABIERTO</text>
 </svg>`)
 
-await sharp(card)
-  .composite([{ input: logo, left: 120, top: Math.round((height - logoSize) / 2) }])
+await sharp(photo)
+  .composite([
+    { input: overlay, blend: 'over' },
+    { input: logo, left: 36, top: height - 36 - logoSize - 118 },
+  ])
   .png({ compressionLevel: 9 })
   .toFile(path.join(publicDir, 'og-share.png'))
 
