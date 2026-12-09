@@ -93,11 +93,20 @@ export function Gallery({ frames }: GalleryProps) {
     const view = el.getBoundingClientRect()
     const mid = view.left + view.width * 0.5
     const reach = Math.max(view.width * 0.58, 1)
+    let spot: HTMLElement | null = null
+    let spotFocus = 0
     el.querySelectorAll<HTMLElement>('.shot').forEach((card) => {
       const box = card.getBoundingClientRect()
       const center = box.left + box.width * 0.5
       const focus = Math.max(0, Math.min(1, 1 - Math.abs(center - mid) / reach))
       card.style.setProperty('--focus', focus.toFixed(3))
+      if (focus >= spotFocus) {
+        spotFocus = focus
+        spot = card
+      }
+    })
+    el.querySelectorAll<HTMLElement>('.shot').forEach((card) => {
+      card.classList.toggle('is-spot', card === spot && spotFocus > 0.62)
     })
   }, [])
 
@@ -134,6 +143,77 @@ export function Gallery({ frames }: GalleryProps) {
       el.removeEventListener('scroll', onScroll)
     }
   }, [horizontal, paintStrip, frames.length])
+
+  useEffect(() => {
+    if (horizontal) return
+    const root = stripRef.current
+    if (!root) return
+    const mq = window.matchMedia('(max-width: 860px)')
+    let frame = 0
+    let listening = false
+
+    const paint = () => {
+      frame = 0
+      const cards = [...root.querySelectorAll<HTMLElement>('.shot')]
+      if (!mq.matches) {
+        cards.forEach((card) => card.classList.remove('is-spot'))
+        return
+      }
+      const focusY = window.innerHeight * 0.42
+      const reach = Math.max(window.innerHeight * 0.46, 180)
+      let pick: HTMLElement | null = null
+      let best = Number.POSITIVE_INFINITY
+      for (const card of cards) {
+        const box = card.getBoundingClientRect()
+        if (box.bottom < 0 || box.top > window.innerHeight) continue
+        const dist = Math.abs(box.top + box.height * 0.5 - focusY)
+        if (dist < best) {
+          best = dist
+          pick = card
+        }
+      }
+      const lit = pick !== null && best < reach
+      for (const card of cards) card.classList.toggle('is-spot', lit && card === pick)
+    }
+
+    const onScroll = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(paint)
+    }
+
+    const listen = () => {
+      if (listening) return
+      listening = true
+      window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('resize', onScroll)
+    }
+
+    const silence = () => {
+      if (!listening) return
+      listening = false
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+
+    const sync = () => {
+      if (mq.matches) {
+        listen()
+        onScroll()
+      } else {
+        silence()
+        paint()
+      }
+    }
+
+    sync()
+    mq.addEventListener('change', sync)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      silence()
+      mq.removeEventListener('change', sync)
+      root.querySelectorAll<HTMLElement>('.shot.is-spot').forEach((card) => card.classList.remove('is-spot'))
+    }
+  }, [horizontal, frames.length])
 
   const moveStrip = (dir: number) => {
     const el = stripRef.current
@@ -279,9 +359,6 @@ export function Gallery({ frames }: GalleryProps) {
                   decoding="async"
                   sizes={frame.wide ? '(max-width: 860px) 92vw, 88vw' : '(max-width: 860px) 46vw, (max-width: 1100px) 46vw, 30vw'}
                 />
-                <span className="shot-meta">
-                  <small>{alt}</small>
-                </span>
               </button>
             </li>
           )
