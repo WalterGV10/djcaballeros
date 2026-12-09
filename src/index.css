@@ -1082,18 +1082,11 @@ h2 {
   left: 0;
   display: grid;
   gap: 0.28rem;
-  padding: 2.4rem 0.85rem 0.75rem;
-  background: linear-gradient(to top, rgba(4, 8, 12, 0.88) 0%, rgba(4, 8, 12, 0.28) 52%, transparent 100%);
+  padding: 1.6rem 0.85rem 0.75rem;
+  background: linear-gradient(to top, rgba(4, 8, 12, 0.88) 0%, rgba(4, 8, 12, 0.28) 58%, transparent 100%);
   pointer-events: none;
-}
-
-.shot-meta b {
-  font-family: var(--display);
-  font-size: 1.45rem;
-  font-weight: 400;
-  line-height: 0.9;
-  letter-spacing: 0.08em;
-  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
 }
 
 .shot-meta small {
@@ -1138,6 +1131,11 @@ h2 {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.gallery:not(.is-row) .shot button:hover .shot-meta,
+.gallery:not(.is-row) .shot button:focus-visible .shot-meta {
+  opacity: 1;
+}
+
 .gallery:not(.is-row) .shot button:hover .shot-meta small,
 .gallery:not(.is-row) .shot button:focus-visible .shot-meta small {
   max-height: 2.8rem;
@@ -1153,9 +1151,13 @@ h2 {
   transform: scaleX(var(--focus));
 }
 
+.gallery.is-row .shot-meta {
+  opacity: var(--focus);
+}
+
 .gallery.is-row .shot-meta small {
   max-height: 2.8rem;
-  opacity: var(--focus);
+  opacity: 1;
 }
 
 .gallery.is-row.is-dragging .shot button,
@@ -1569,7 +1571,9 @@ footer,
     transition: none;
   }
 
+  .shot-meta,
   .shot-meta small,
+  .gallery.is-row .shot-meta,
   .gallery.is-row .shot-meta small {
     max-height: none;
     opacity: 1;

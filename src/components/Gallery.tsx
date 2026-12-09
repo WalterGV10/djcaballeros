@@ -280,7 +280,6 @@ export function Gallery({ frames }: GalleryProps) {
                   sizes={frame.wide ? '(max-width: 860px) 92vw, 88vw' : '(max-width: 860px) 46vw, (max-width: 1100px) 46vw, 30vw'}
                 />
                 <span className="shot-meta">
-                  <b>{String(index + 1).padStart(2, '0')}</b>
                   <small>{alt}</small>
                 </span>
               </button>
