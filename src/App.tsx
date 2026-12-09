@@ -7,9 +7,10 @@ import { HeroPioneer } from './components/HeroPioneer'
 import SlicedWaves from './components/SlicedWaves'
 import { Gallery } from './components/Gallery'
 import { MusicDeck } from './components/MusicDeck'
+import { SetShelf } from './components/SetShelf'
 import { SiteHeader } from './components/SiteHeader'
 import { SocialBar } from './components/SocialBar'
-import { contact, frames, gigs, navItems, platforms, socials, tracks } from './data'
+import { contact, frames, gigs, navItems, platforms, socials, soundcloudSets, tracks, youtubeSets } from './data'
 import { useLocale } from './i18n'
 
 export default function App() {
@@ -66,6 +67,7 @@ export default function App() {
           </div>
         </section>
         <MusicDeck tracks={tracks} platforms={platforms} />
+        <SetShelf soundcloud={soundcloudSets} youtube={youtubeSets} />
         <section id="cabina" className="panel">
           <div className="section-head">
             <p className="kicker">{t.djKicker}</p>

@@ -24,6 +24,12 @@ export type Copy = {
   newTab: string
   tracks: Record<string, { title: string; mood: string }>
   platforms: Record<string, string>
+  setsKicker: string
+  setsTitle: string
+  scLead: string
+  ytLead: string
+  setsEmpty: string
+  openSet: string
   djKicker: string
   djTitle: string
   dj: {
@@ -99,6 +105,7 @@ const es: Copy = {
   bookingCta: 'Booking',
   nav: {
     '#musica': 'Música',
+    '#sets': 'Sets',
     '#cabina': 'Cabina',
     '#eventos': 'Eventos',
     '#bio': 'Bio',
@@ -127,9 +134,15 @@ const es: Copy = {
   },
   platforms: {
     Spotify: 'Búsqueda del artista',
-    SoundCloud: 'Sets y demos',
-    YouTube: 'Visuales y sesiones',
+    SoundCloud: 'Reproducir sets',
+    YouTube: 'Reproducir sesiones',
   },
+  setsKicker: 'Sets',
+  setsTitle: 'Escúchalos donde están publicados.',
+  scLead: 'SoundCloud',
+  ytLead: 'YouTube',
+  setsEmpty: 'Los sets se publican aquí en cuanto haya un enlace.',
+  openSet: 'Abrir el set',
   djKicker: 'Cabina',
   djTitle: 'Mezcla en los dos platos.',
   dj: {
@@ -229,6 +242,7 @@ const en: Copy = {
   bookingCta: 'Booking',
   nav: {
     '#musica': 'Music',
+    '#sets': 'Sets',
     '#cabina': 'Booth',
     '#eventos': 'Events',
     '#bio': 'Bio',
@@ -256,9 +270,15 @@ const en: Copy = {
   },
   platforms: {
     Spotify: 'Artist search',
-    SoundCloud: 'Sets and demos',
-    YouTube: 'Visuals and sessions',
+    SoundCloud: 'Play sets',
+    YouTube: 'Play sessions',
   },
+  setsKicker: 'Sets',
+  setsTitle: 'Listen where they are published.',
+  scLead: 'SoundCloud',
+  ytLead: 'YouTube',
+  setsEmpty: 'Sets show up here as soon as a link is added.',
+  openSet: 'Open the set',
   djKicker: 'Booth',
   djTitle: 'Mix on both decks.',
   dj: {

@@ -2,6 +2,7 @@ import type {
   ContactInfo,
   GalleryFrame,
   Gig,
+  HostedSet,
   PlatformLink,
   SocialLink,
   Track,
@@ -14,6 +15,7 @@ export const contact: ContactInfo = {
 
 export const navItems = [
   '#musica',
+  '#sets',
   '#cabina',
   '#eventos',
   '#bio',
@@ -36,13 +38,23 @@ export const platforms: PlatformLink[] = [
   },
   {
     name: 'SoundCloud',
-    href: 'https://soundcloud.com/search?q=Josue%20Caballeros',
+    href: '#soundcloud',
   },
   {
     name: 'YouTube',
-    href: 'https://www.youtube.com/results?search_query=DJ+Josu%C3%A9+Caballeros',
+    href: '#youtube',
   },
 ]
+
+/**
+ * Sets para reproducir en la página.
+ * SoundCloud: https://soundcloud.com/artista/nombre-del-set
+ * YouTube: https://www.youtube.com/watch?v=… o https://youtu.be/…
+ * Una URL vacía no se muestra.
+ */
+export const soundcloudSets: HostedSet[] = []
+
+export const youtubeSets: HostedSet[] = []
 
 /** Fechas reales. Vacío muestra “agenda abierta” y el llamado a booking. */
 export const gigs: Gig[] = []

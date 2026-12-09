@@ -10,6 +10,13 @@ export type PlatformLink = {
   href: string
 }
 
+/** Set publicado. `url` es el enlace público de SoundCloud o YouTube. */
+export type HostedSet = {
+  id: string
+  url: string
+  title?: string
+}
+
 export type Gig = {
   id: string
   day: string

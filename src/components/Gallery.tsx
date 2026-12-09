@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { createPortal } from 'react-dom'
 import { useLocale } from '../i18n'
 import type { GalleryFrame } from '../types'
@@ -8,15 +9,18 @@ type GalleryProps = {
 }
 
 type GalleryLayout = 'vertical' | 'horizontal'
+type FrameMotion = 'open' | 'next' | 'prev'
 
 export function Gallery({ frames }: GalleryProps) {
   const { t } = useLocale()
   const [layout, setLayout] = useState<GalleryLayout>('vertical')
   const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const [motion, setMotion] = useState<FrameMotion>('open')
   const [canMovePrev, setCanMovePrev] = useState(false)
   const [canMoveNext, setCanMoveNext] = useState(true)
   const [dragging, setDragging] = useState(false)
   const stripRef = useRef<HTMLUListElement | null>(null)
+  const railRef = useRef<HTMLSpanElement | null>(null)
   const lastTrigger = useRef<HTMLButtonElement | null>(null)
   const closeRef = useRef<HTMLButtonElement | null>(null)
   const swipeX = useRef<number | null>(null)
@@ -34,6 +38,7 @@ export function Gallery({ frames }: GalleryProps) {
 
   const go = useCallback(
     (delta: number) => {
+      setMotion(delta > 0 ? 'next' : 'prev')
       setOpenIndex((current) => {
         if (current === null || frames.length === 0) return current
         return (current + delta + frames.length) % frames.length
@@ -41,6 +46,18 @@ export function Gallery({ frames }: GalleryProps) {
     },
     [frames.length],
   )
+
+  const chooseLayout = (next: GalleryLayout) => {
+    if (next === layout) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce || typeof document.startViewTransition !== 'function') {
+      setLayout(next)
+      return
+    }
+    document.startViewTransition(() => {
+      flushSync(() => setLayout(next))
+    })
+  }
 
   useEffect(() => {
     if (openIndex === null) return
@@ -64,12 +81,24 @@ export function Gallery({ frames }: GalleryProps) {
     if (openIndex === null) wasOpen.current = false
   }, [openIndex])
 
-  const syncEnds = useCallback(() => {
+  const paintStrip = useCallback(() => {
     const el = stripRef.current
     if (!el) return
     const max = el.scrollWidth - el.clientWidth
     setCanMovePrev(el.scrollLeft > 8)
     setCanMoveNext(el.scrollLeft < max - 8)
+    if (railRef.current) {
+      railRef.current.style.transform = `scaleX(${max <= 0 ? 1 : el.scrollLeft / max})`
+    }
+    const view = el.getBoundingClientRect()
+    const mid = view.left + view.width * 0.5
+    const reach = Math.max(view.width * 0.58, 1)
+    el.querySelectorAll<HTMLElement>('.shot').forEach((card) => {
+      const box = card.getBoundingClientRect()
+      const center = box.left + box.width * 0.5
+      const focus = Math.max(0, Math.min(1, 1 - Math.abs(center - mid) / reach))
+      card.style.setProperty('--focus', focus.toFixed(3))
+    })
   }, [])
 
   useEffect(() => {
@@ -85,14 +114,26 @@ export function Gallery({ frames }: GalleryProps) {
       el.scrollLeft += event.deltaY
       event.preventDefault()
     }
-    el.addEventListener('wheel', onWheel, { passive: false })
-    el.addEventListener('scroll', syncEnds, { passive: true })
-    syncEnds()
-    return () => {
-      el.removeEventListener('wheel', onWheel)
-      el.removeEventListener('scroll', syncEnds)
+    let frame = 0
+    const onScroll = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        paintStrip()
+      })
     }
-  }, [horizontal, syncEnds, frames.length])
+    el.addEventListener('wheel', onWheel, { passive: false })
+    el.addEventListener('scroll', onScroll, { passive: true })
+    const observer = new ResizeObserver(onScroll)
+    observer.observe(el)
+    paintStrip()
+    return () => {
+      observer.disconnect()
+      window.cancelAnimationFrame(frame)
+      el.removeEventListener('wheel', onWheel)
+      el.removeEventListener('scroll', onScroll)
+    }
+  }, [horizontal, paintStrip, frames.length])
 
   const moveStrip = (dir: number) => {
     const el = stripRef.current
@@ -132,7 +173,33 @@ export function Gallery({ frames }: GalleryProps) {
     if (drag.current?.moved) suppressClick.current = true
     drag.current = null
     setDragging(false)
-    syncEnds()
+    paintStrip()
+  }
+
+  const tiltFrame = useRef(0)
+  const onGalleryPointerMove = (event: PointerEvent<HTMLUListElement>) => {
+    onStripPointerMove(event)
+    if (horizontal || event.pointerType !== 'mouse') return
+    const button = (event.target as HTMLElement).closest('button')
+    if (!button || !event.currentTarget.contains(button)) return
+    if (tiltFrame.current) return
+    const { clientX, clientY } = event
+    tiltFrame.current = window.requestAnimationFrame(() => {
+      tiltFrame.current = 0
+      const box = button.getBoundingClientRect()
+      button.style.setProperty('--mx', ((clientX - box.left) / box.width - 0.5).toFixed(3))
+      button.style.setProperty('--my', ((clientY - box.top) / box.height - 0.5).toFixed(3))
+    })
+  }
+
+  const onGalleryPointerLeave = () => {
+    onStripPointerUp()
+    window.cancelAnimationFrame(tiltFrame.current)
+    tiltFrame.current = 0
+    stripRef.current?.querySelectorAll<HTMLElement>('.shot button').forEach((button) => {
+      button.style.removeProperty('--mx')
+      button.style.removeProperty('--my')
+    })
   }
 
   const openFrame = (index: number, trigger: HTMLButtonElement) => {
@@ -141,6 +208,7 @@ export function Gallery({ frames }: GalleryProps) {
       return
     }
     lastTrigger.current = trigger
+    setMotion('open')
     setOpenIndex(index)
   }
 
@@ -170,7 +238,7 @@ export function Gallery({ frames }: GalleryProps) {
             role="radio"
             aria-checked={layout === 'vertical'}
             className={layout === 'vertical' ? 'is-on' : undefined}
-            onClick={() => setLayout('vertical')}
+            onClick={() => chooseLayout('vertical')}
           >
             {t.galleryVertical}
           </button>
@@ -179,7 +247,7 @@ export function Gallery({ frames }: GalleryProps) {
             role="radio"
             aria-checked={layout === 'horizontal'}
             className={layout === 'horizontal' ? 'is-on' : undefined}
-            onClick={() => setLayout('horizontal')}
+            onClick={() => chooseLayout('horizontal')}
           >
             {t.galleryHorizontal}
           </button>
@@ -190,28 +258,41 @@ export function Gallery({ frames }: GalleryProps) {
         ref={stripRef}
         className={horizontal ? (dragging ? 'gallery is-row is-dragging' : 'gallery is-row') : 'gallery'}
         onPointerDown={onStripPointerDown}
-        onPointerMove={onStripPointerMove}
+        onPointerMove={onGalleryPointerMove}
         onPointerUp={onStripPointerUp}
-        onPointerCancel={onStripPointerUp}
+        onPointerCancel={onGalleryPointerLeave}
+        onPointerLeave={onGalleryPointerLeave}
       >
-        {frames.map((frame, index) => (
-          <li key={frame.id} className={frame.wide ? 'shot is-wide' : 'shot'}>
-            <button
-              type="button"
-              aria-label={t.alts[frame.id] ?? frame.alt}
-              onClick={(event) => openFrame(index, event.currentTarget)}
+        {frames.map((frame, index) => {
+          const alt = t.alts[frame.id] ?? frame.alt
+          return (
+            <li
+              key={frame.id}
+              className={frame.wide ? 'shot is-wide' : 'shot'}
+              style={{ viewTransitionName: `shot-${frame.id}` } as CSSProperties}
             >
-              <img
-                src={frame.src}
-                alt={t.alts[frame.id] ?? frame.alt}
-                loading={index < 2 ? 'eager' : 'lazy'}
-                decoding="async"
-                sizes={frame.wide ? '(max-width: 860px) 92vw, 88vw' : '(max-width: 860px) 46vw, (max-width: 1100px) 46vw, 30vw'}
-              />
-            </button>
-          </li>
-        ))}
+              <button type="button" aria-label={alt} onClick={(event) => openFrame(index, event.currentTarget)}>
+                <img
+                  src={frame.src}
+                  alt={alt}
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  sizes={frame.wide ? '(max-width: 860px) 92vw, 88vw' : '(max-width: 860px) 46vw, (max-width: 1100px) 46vw, 30vw'}
+                />
+                <span className="shot-meta">
+                  <b>{String(index + 1).padStart(2, '0')}</b>
+                  <small>{alt}</small>
+                </span>
+              </button>
+            </li>
+          )
+        })}
       </ul>
+      {horizontal ? (
+        <div className="gallery-rail" aria-hidden="true">
+          <span ref={railRef} />
+        </div>
+      ) : null}
       {horizontal ? (
         <>
           <button type="button" className="gallery-move prev" aria-label={t.galleryMovePrev} disabled={!canMovePrev} onClick={() => moveStrip(-1)}>
@@ -227,7 +308,7 @@ export function Gallery({ frames }: GalleryProps) {
       {open && openIndex !== null
         ? createPortal(
             <dialog
-              className="lightbox"
+              className={motion === 'open' ? 'lightbox' : `lightbox is-${motion}`}
               open
               aria-modal="true"
               aria-label={t.galleryKicker}
@@ -250,7 +331,7 @@ export function Gallery({ frames }: GalleryProps) {
                 <Chevron dir="prev" />
               </button>
               <figure onClick={(event) => event.stopPropagation()}>
-                <img src={open.src} alt={t.alts[open.id] ?? open.alt} />
+                <img key={open.id} src={open.src} alt={t.alts[open.id] ?? open.alt} data-motion={motion} />
               </figure>
               <button
                 type="button"

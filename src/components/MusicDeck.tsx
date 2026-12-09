@@ -83,17 +83,20 @@ export function MusicDeck({ tracks, platforms }: MusicDeckProps) {
         ) : null}
       </div>
       <ul className="platforms">
-        {platforms.map((platform) => (
-          <li key={platform.name}>
-            <a href={platform.href} target="_blank" rel="noreferrer">
-              <strong>{platform.name}</strong>
-              <span>
-                {t.platforms[platform.name] ?? platform.name}
-                <span className="sr-only">{t.newTab}</span>
-              </span>
-            </a>
-          </li>
-        ))}
+        {platforms.map((platform) => {
+          const external = platform.href.startsWith('http')
+          return (
+            <li key={platform.name}>
+              <a href={platform.href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}>
+                <strong>{platform.name}</strong>
+                <span>
+                  {t.platforms[platform.name] ?? platform.name}
+                  {external ? <span className="sr-only">{t.newTab}</span> : null}
+                </span>
+              </a>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )
